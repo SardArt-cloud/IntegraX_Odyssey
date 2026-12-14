@@ -1,0 +1,1042 @@
+[
+    {
+        "id": "q_01",
+        "topic": "Tema 1 - Notación Sigma y Sumas Notables",
+        "prompt": "Calcula la sumatoria de i=1 hasta 4 de (2i).",
+        "options": [
+            "A) 20",
+            "B) 10",
+            "C) 24"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Saca el 2 como constante fuera de Sigma y usa la suma de i hasta n: n(n+1)/2 con n = 4.",
+        "explanation": "Sacamos el 2: 2 * sum_{i=1}^4 i = 2 * [4(5)/2] = 2 * 10 = 20"
+    },
+    {
+        "id": "q_02",
+        "topic": "Tema 1 - Fórmulas de Sumas Notables",
+        "prompt": "¿Cuál es el resultado de la sumatoria desde i=1 hasta 6 de la constante 5?",
+        "options": [
+            "A) 11",
+            "B) 30",
+            "C) 25"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Suma de una constante c desde i=1 hasta n es simplemente c * n.",
+        "explanation": "Al sumar el número 5 seis veces seguidas obtenemos c * n = 5 * 6 = 30"
+    },
+    {
+        "id": "q_03",
+        "topic": "Tema 1 - Suma de Riemann (Planteamiento)",
+        "prompt": "Para hallar el área bajo f(x) = x^2 en [1, 5] con n rectángulos, ¿cuánto mide  la base Delta cx?",
+        "options": [
+            "A) 5 / n",
+            "B) 4 / n",
+            "C) 6 / n"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Paso 1 de la suma de Riemann: Delta x = (b - a) / n.",
+        "explanation": "Con a = 1 y b = 5, el ancho uniforme es Delta x = (5 - 1) / n = 4 / n."
+    },
+    {
+        "id": "q_04",
+        "topic": "Tema 1 - Integración Directa",
+        "prompt": "Resuelve la Integral Indefinida de (6x^2 - 4x + 5) dx:",
+        "options":[
+            "A) 12x - 4 + C",
+            "B) 2x^3 - 2x^2 + 5x + C",
+            "C) 6x^3 - 4x^2 + 5x + C"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Separa por linealidad y aplica la regla de la potencia x^(n+1)/(n+1) a cada término. ¡No olvides + C!",
+        "explanation": "6(x^3/3) - 4(x^2/2) + 5x + C = 2x^3 - 2x^2 + 5x + C"
+    },
+    {
+        "id": "q_05",
+        "topic": "Tema 1 - Integración Directa (Trigonometría y Exponenciales)",
+        "prompt": "¿Cuál es la antiderivada general de f(x) = e^x + cos(x)?",
+        "options":[
+            "A) e^x - sen(x) + C",
+            "B) e^x + sen(x) + C",
+            "x*e^(x+1) + sen(x) + C"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: La integral de e^x es ella misma,y piensa qué función al derivarse produce cos(x) positivo.",
+        "explanation": "La integral de e^x es e^x y lade cos(c) es sen(x), por tanto queda e^x + sen(x) + C."
+    },
+    {
+        "id": "q_06",
+        "topic": "Tema 2 - Sustitución Simple",
+        "prompt": "En la integral de 6x * cos(3x^2) dx, ¿Cuál es la elección correcta de la variable u?",
+        "options":[
+            "A) u = cos(3x^2)",
+            "B) u = 3x^2",
+            "C) u = 6x"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Identifica la función interna 'atrapada' cuya derivada (6x dx) está multiplicando afuera.",
+        "explanation": "Si u = 3x^2, entonces du = 6x dx, convirtiendo la integral en integral de cos(u) du = sen(3x^2) + C."
+    },
+    {
+        "id": "q_07",
+        "topic": "Tema 2 - Sustitución Simple vs. Por Partes",
+        "prompt": "¿Cuál de estas dos integrales sí se puede resolver por sustitución simple?",
+        "options":[
+            "A) Integral de x * e^(x^2) dx",
+            "B) Integral de x * e^x dx",
+            "C) Ninguna de las anteriores"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Para sustitución simple necesitas que afuera esté la derivada del exponente interno.",
+        "explanation": "En x * e^(x^2) dx, al tomar u = x^2 obtenemos du = 2x dx (el factor x está afuera). En x * e^x toca usar Partes."
+    },
+    {
+        "id": "q_08",
+        "topic": "Tema 2 - Integración por Partes (Regla ITALE)",
+        "prompt": "Para integrar x^2 ln(x) dx por partes, ¿qué función debe elegirse como u según ITALE?",
+        "options": [
+            "A) u = x^2",
+            "B) u = ln(x)",
+            "C) u = x^2 * ln(x)"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Jerarquía ITALE: Inversa, Logarítima, Algebraica, Trigonométriga, Exponencial. ¿Cuál aparece primero?",
+        "explanation": "Logarítmica (L) está por encima de Algebraica (A) en ITALE, así que u = ln(x) y dv = x^2 dx."
+    },
+    {
+        "id": "q_09",
+        "topic": "Tema 2 - Integración por Partes",
+        "prompt": "Al resolver la integral de x * sen(x) dx con u = x y dv = sen(x), ¿quién es v?",
+        "options": [
+            "A) cos(x)",
+            "B) -cos(x)",
+            "C) -sen(x)"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Para hallar v debes INTEGRAR dv = sen(x) dx (cuidado con el signo).",
+        "explanation": "La integral de sen(x) dx es -cos(x), porque la derivada de -cos(x) es +sen(x)."
+    },
+    {
+        "id": "q_10",
+        "topic": "Integrales Cíclicas",
+        "prompt": "Al integrar I = integral de e^x * cos(x) dx aplicando partes dos veces, llegas a I = e^x*sen(x) + e^x*cos(x) - I. ¿Cuál es el paso final?",
+        "options": [
+            "A) Volver a aplicar integración por partes una tercera vez",
+            "B) Pasar -I a sumar al lado izquierdo (2I) y dividir todo entre 2",
+            "C) Cancelar las I y decir que vale 0"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Rompe el bucle tratando a la integral I como una incógnita algebraica.",
+        "explanation": "Sumamos I a ambos lados: 2I = e^x*sen(x) + e^x*cos(x), y despejamos I dividiendo entre 2 (+ C)."
+    },
+    {
+        "id": "q_11",
+        "topic": "Tema 3 - Potencias Trigonométricas (Impar)",
+        "prompt": "En la integral de sen^3 * cos^4(x) dx, ¿qué factor conviene apartar para armar el diferencial du?",
+        "options": [
+            "A) Apartar un sen(x) dx y usar u = cos(x)",
+            "B) Apartar un cos^2(x) dx y usar ángulo mitad",
+            "C) Usar u = tan(x)"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: El seno tiene exponente impar (3). Reserva un sen(x) y transforma sen^2(x) con 1 - cos^2(x).",
+        "explanation": "Apartamos sen(x) dx para du = -sen(x) dx con u = cos(x), y reescribimos sen^2(x) como 1 - cos^2(x)."
+    },
+    {
+        "id": "q_12",
+        "topic": "Tema 3 - Potencias Trigonométricas (Pares)",
+        "prompt": "¿Qué identidad debes aplicar para resolver una integral con potencias solo pares como integral de cos^2(x) dx?",
+        "options": [
+            "A) cos^2(x) = 1 - sen^2(x)",
+            "B) Ángulo mitad: cos^2(x) = (1 + cos(2x)) / 2",
+            "C) cos^2(x) = sec^2(x) - 1"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Cuando ambos exponentes de seno/coseno son pares, no apartes facotes: reduce el grado con ángulo mitad",
+        "explanation": "Con (1 + cos(2x))/2 bajas el grado de 2 a 1, permitiendo integrar directamente respecto a x."
+    },
+    {
+        "id": "q_13",
+        "topic": "Tema 3 - Tangentes y Secantes",
+        "prompt": "En la integral de tan^3(x) * sec^4(x) dx (secante par), ¿qué apartamos para el diferencial si elegimos u = tan(x)?",
+        "options": [
+            "A) Apartamos sec^2(x) dx",
+            "B) Apartamos tan(x) dx",
+            "C) Apartamos sec^4(x) dx"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Si u = tan(x), su derivada exacta es du = sec^2(x) dx",
+        "explanation": "Reservamos un sec^2(x) dx para du y convertirmos el otro sec^2(x) en 1 + tan^2(x)"
+    },
+    {
+        "id": "q_14",
+        "topic": "Tema 3 - Sustitución Trigonométrica (Caso 1)",
+        "prompt": "¿Qué sustitución elimina la raiz cuadrada en una integral con raíz de (16 - x^2)?",
+        "options": [
+            "A) x = 4 * tan(theta)",
+            "B) x = 4 * sen(theta)",
+            "C) x = 16 * sen(theta)"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Forma raíz de (a^2 - x^2) con a^2 = 16 (así que a = 4). Usa seno.",
+        "explanation": "Con a = 4, tomamos x = 4*sen(theta) para aprovechar 1 - sen^2(theta) = cos^2(theta)"
+    },
+    {
+        "id": "q_15",
+        "topic": "Tema 3 - Sustitución Trigonométrica (caso 2 y 3)",
+        "prompt": "Si el integrando contiene raíz de (25 + x^2), ¿qué cambio trigonométrico corresponde?",
+        "options": [
+            "A) x = 5 * tan(theta)",
+            "B) x = 5 * sec(theta)",
+            "C) x = 5 * sen(theta)"
+        ],
+        "correct_index":0,
+        "hint": "Pista: El signo '+' bajo la raíz (a^2 + x^2) indica hipotenusa y se empareja con 1 + tan^2(tetha)=sec^2(theta).",
+        "explanation": "Para raíz de (a^2 + x^2) con a = 5 usamos x = 5*tan(theta), convirtiendo la raíz en 5*sec(theta)"
+    },
+    {
+        "id": "q_16",
+        "topic": "Tema 4 - Fracciones Parciales (Caso 1)",
+        "prompt": "¿Cuál es la descomposición en fracciones parciales de (5x + 1) / [(x - 3)(x + 4)]?",
+        "options": [
+            "A) A / (x - 3) + B / (x + 4)",
+            "B) (Ax + B) / (x - 3) + C / (x + 4)",
+            "C) A / (x - 3)^2 + B (x + 4)"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Caso 1 (factores lineales distintos): cada factor lineal lleva una única constante arriba",
+        "explanation": "Como (x - 3) y (x + 4) son lineales distintos, se separa como A / (x - 3) + B / (x + 4)"
+    },
+    {
+        "id": "q_17",
+        "topic": "Tema 4 - Fracciones Parciales (Caso 2)",
+        "prompt": "¿Cómo se plantea la descomposición de 1 / (x + 2)^3 por factor lineal repetido?",
+        "options": [
+            "A) A / (x + 2)^3 solamente",
+            "B) A / (x + 2) + B / (x + 2)^2 + C / (x + 2)^3",
+            "C) (Ax^2 + Bx + C) / (x + 2)"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Caso 2 (multiplicidad n): debes incluir una fracción por cada potencia desde 1 hasta n.",
+        "explanation": "Un factor lineal repetido 3 veces exige potencias escalonadas: grado 1, grado 2 y grado 3."
+    },
+    {
+        "id": "q_18",
+        "topic": "Tema 4 - Fracciones Parciales (Caso 3)",
+        "prompt": "Si en el denominador aparece el factor cuadrático irreducible (x^2 + 9), ¿qué forma debe llevar su numerador?",
+        "options": [
+            "A) Solo una constate A",
+            "B) Un binomio lineal Ax + B",
+            "Un polinomio cúbico"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Caso 3: 'el grado manda'. Un denominador irreducible de grado 2 exige numerador de grado 1.",
+        "explanation": "Todo factor cuadrático irreducible ax^2 + bc + c lleva arriba una expresión lineal completa Ax + B"
+    },
+    {
+        "id": "q_19",
+        "topic": "Tema 4 - Integración de Fracciones Simples",
+        "prompt": "Tras hallar las constantes, ¿cuál es el resultado de integrar 3 / (x - 5) dx?",
+        "options": [
+            "A) 3 * ln|x - 5| + C",
+            "B) -3 / (x - 5)^2 + C",
+            "C) 3 * arctan(x - 5) + C"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Usa la regla logarítmica directa: integral de (1 / u) du = ln|u| + C.",
+        "explanation": "Sacamos la constante 3 e integramos 1 / (x - 5) dx obteniendo 3 * ln|x - 5| + C."
+    },
+    {
+        "id": "q_20",
+        "topic": "Tema 5: Teorema Fundamental del cálculo",
+        "prompt": "Evalúa la integral definida desde 1 hasta 3 de (2x) dx",
+        "options": [
+            "A) 8",
+            "B) 9",
+            "C 4"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Halla la antiderivada F(x) = x^2 y calcula F(b) - F(a) = F(3) - F(1).",
+        "explanation": "Con F(x) = x^2, evaluamos límite superior menos inferior: 3^2 - 1^2 = 9 - 1 = 8."
+    },
+    {
+        "id": "q_21",
+        "topic": "Tema 5 - Cambio de Límites en Sustitución",
+        "prompt": "En la integral definida de x=0 a x=3 de 2x * e^(x^2) dx, si haces u = x^2, ¿cuáles son los nuevos límites para u?",
+        "options": [
+            "A) De u = 0 a u = 3",
+            "B) De u = 0 a u = 9",
+            "C) De u = 1 a u = 6"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Principio inquebrantable: 'Nueva variable = nuevos límites'. Evalúa u = x^2 en x = 0 y en x = 3.",
+        "explanation": "Si x = 0 -> u = 0^2 = 0. Si x = 3 -> u = 3^2 = 9. La nueva integral va de 0 a 9."
+    },
+    {
+        "id": "q_22",
+        "topic": "Tema 5 - Definida vs. Indefinida",
+        "prompt": "¿Cuál es la diferencia fundamental entre el resultado de una integral indefinida y una integral definida?",
+        "options": [
+            "A) La indefinida da un número y la definida da una familia de funciones + C",
+            "B) La indefinida da una familia de funciones F(x) + C y la definida da un número (área neta)",
+            "C) Ambas llevan siempre la constante + C al final"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Revisa la Matriz Analítica: una representa antiderivadas paralelas y la otra el área neta en [a, b].",
+        "explanation": "La indefinida entrega F(x) + C; la definida evalúa F(b) - F(a), produciendo un valor numérico exacto."
+    },
+    {
+        "id": "q_23",
+        "topic": "Tema 6 - Área Bajo la Curva",
+        "prompt": "Calcula el área exacta bajo la recta f(x) = 4x y sobre el eje X en el intervalo [0, 2]:",
+        "options": [
+            "A) 8 unidades cuadradas",
+            "B) 4 unidades cuadradas",
+            "C) 16 unidades cuadradas"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Integra 4x desde 0 hasta 2 usando la antiderivada 2x^2.",
+        "explanation": "Integral de 0 a 2 de 4x dx = [2x^2] de 0 a 2 = 2(4) - 2(0) = 8."
+    },
+    {
+        "id": "q_24",
+        "topic": "Tema 6 - Área Entre Dos Curvas",
+        "prompt": "En [0, 1], la recta f(x) = x está por encima de la parábola g(x) = x^2. ¿Cuál integral calcula el área encerrada entre ambas?",
+        "options": [
+            "A) Integral de 0 a 1 de (x^2 - x) dx",
+            "B) Integral de 0 a 1 de (x - x^2) dx",
+            "C) Integral de 0 a 1 de (x + x^2) dx"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Resta siempre (Función Superior - Función Inferior) dentro del intervalo.",
+        "explanation": "Como x >= x^2 en [0, 1], el área es integral de 0 a 1 de (x - x^2) dx = 1/2 - 1/3 = 1/6."
+    },
+    {
+        "id": "q_25",
+        "topic": "Tema 6 - Longitud de Arco",
+        "prompt": "¿Cuál es la fórmula para medir la longitud de arco de una curva suave y = f(x) entre a y b?",
+        "options": [
+            "A) Integral de a a b de raíz de (1 + [f'(x)]^2) dx",
+            "B) Integral de a a b de [f(x)]^2 dx",
+            "C) Integral de a a b de raíz de (1 - [f(x)]^2) dx"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Proviene del Teorema de Pitágoras infinitesimal con dx y dy: usa la derivada f'(x) al cuadrado sumada a 1.",
+        "explanation": "La longitud de arco acumula hipotenusas microscópicas mediante integral de raíz(1 + [f'(x)]^2) dx."
+    },
+    {
+        "id": "q_26",
+        "topic": "Tema 7 - Sólidos de Revolución (Método de Discos)",
+        "prompt": "Calcula el volumen generado al rotar y = raíz(x) entre x = 0 y x = 2 alrededor del eje X (sin huecos):",
+        "options": [
+            "A) 2 * pi",
+            "B) 4 * pi",
+            "C) 8 * pi"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Método de discos: V = pi * integral de [R(x)]^2 dx. Al elevar raíz(x) al cuadrado queda simplemente x.",
+        "explanation": "V = pi * integral de 0 a 2 de x dx = pi * [x^2 / 2] de 0 a 2 = pi * (4/2) = 2*pi."
+    },
+    {
+        "id": "q_27",
+        "topic": "Tema 7 - Sólidos de Revolución (Arandelas)",
+        "prompt": "¿Cuándo es obligatorio usar el Método de Arandelas en lugar del Método de Discos?",
+        "options": [
+            "A) Cuando la región está totalmente pegada al eje de rotación",
+            "B) Cuando solo queremos medir la cáscara superficial",
+            "C) Cuando existe un hueco o espacio vacío entre la región plana y el eje de rotación"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Una arandela tiene agujero central; por eso restamos pi * ([R(x)]^2 - [r(x)]^2).",
+        "explanation": "Cuando la región no toca el eje en todo el tramo se forma un hueco interior que debe restarse con [R(x)]^2 - [r(x)]^2."
+    },
+    {
+        "id": "q_28",
+        "topic": "Tema 7 - Área de una Superficie de Revolución",
+        "prompt": "En S = 2*pi * integral de f(x) * raíz(1 + [f'(x)]^2) dx, ¿qué mide geométricamente este cálculo?",
+        "options": [
+            "A) El volumen total relleno del sólido",
+            "B) El área exterior ('piel' o cáscara) del sólido al girar la curva",
+            "C) El centro de masa del sólido"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Combina el perímetro de giro (2*pi*radio) con el diferencial de longitud de arco.",
+        "explanation": "Calcula únicamente la superficie externa generada al rotar la curva alrededor del eje, sin contar su relleno."
+    },
+    {
+        "id": "q_29",
+        "topic": "Tema 8 - Trabajo Mecánico (Ley de Hooke)",
+        "prompt": "Un resorte tiene fuerza F(x) = 10x (en N). ¿Cuánto trabajo cuesta estirarlo desde x = 0 m hasta x = 3 m?",
+        "options": [
+            "A) 30 Joules",
+            "B) 45 Joules",
+            "C) 90 Joules"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: El trabajo con fuerza variable es W = integral de 0 a 3 de 10x dx.",
+        "explanation": "W = [5x^2] evaluado de 0 a 3 = 5(9) - 0 = 45 Joules."
+    },
+    {
+        "id": "q_30",
+        "topic": "Tema 8 - Fuerza Hidrostática",
+        "prompt": "¿Por qué al plantear la fuerza hidrostática sobre una placa vertical sumergida cortamos la placa en franjas HORIZONTALES (dy)?",
+        "options": [
+            "A) Para evitar usar la gravedad g",
+            "B) Porque el agua no ejerce presión hacia los lados",
+            "C) Porque en una misma profundidad horizontal la presión del fluido es constante"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Recuerda P = rho * g * h: la presión depende directamente de la profundidad h.",
+        "explanation": "A lo largo de una franja horizontal delgada todos los puntos están a igual profundidad, permitiendo asumir presión uniforme en esa franja."
+    },
+    {
+        "id": "q_31",
+        "topic": "Tema 8 - Economía (Excedente del Consumidor)",
+        "prompt": "Dada la curva de demanda D(q) y el punto de equilibrio (Q0, P0), ¿cómo se calcula el Excedente del Consumidor?",
+        "options": [
+            "A) Integral de 0 a Q0 de [D(q) - P0] dq",
+            "B) Integral de 0 a Q0 de [P0 - S(q)] dq",
+            "C) P0 multiplicado por Q0"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Mide el ahorro de quienes estaban dispuestos a pagar D(q) por encima del precio real de mercado P0.",
+        "explanation": "El excedente del consumidor integra la diferencia [D(q) - P0] desde 0 hasta la cantidad de equilibrio Q0."
+    },
+    {
+        "id": "q_32",
+        "topic": "Tema 8 - Economía (Flujo de Ingresos Continuos)",
+        "prompt": "En la integral del Valor Presente VP = integral de 0 a T de f(t) * e^(-r*t) dt, ¿qué papel cumple el factor e^(-r*t)?",
+        "options": [
+            "A) Duplica los ingresos cada año",
+            "B) Descuenta el flujo futuro trayéndolo a su valor equivalente en el presente según la tasa r",
+            "C) Calcula el impuesto de ventas"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: El dinero futuro vale menos hoy; revisa cómo se ajusta el flujo continuo f(t) con la tasa de interés r.",
+        "explanation": "El término exponencial negativo e^(-r*t) actúa como factor de descuento continuo por el valor del dinero en el tiempo."
+    },
+    {
+        "id": "q_33",
+        "topic": "Taller 1 - Suma de Riemann (Extremos Derechos)",
+        "prompt": "Para f(x) = x^2 + 1 en [0, 2] con n = 4 subintervalos, ¿cuál es el valor de la suma de Riemann usando extremos derechos?",
+        "options": [
+            "A) 4.75",
+            "B) 3.75",
+            "C) 5.75"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Delta x = (2 - 0)/4 = 0.5. Evalúa f(x) en x = 0.5, 1, 1.5 y 2, suma las alturas y multiplica por 0.5.",
+        "explanation": "Delta x = 0.5. Alturas: f(0.5)=1.25, f(1)=2, f(1.5)=3.25, f(2)=5. Suma = 11.5. Área aprox = 11.5 * 0.5 = 5.75."
+    },
+    {
+        "id": "q_34",
+        "topic": "Taller 1 - Problema de Valor Inicial",
+        "prompt": "Halla la antiderivada particular F(x) de f(x) = 6x^2 - 4x + 5 que cumple la condición inicial F(1) = 8:",
+        "options": [
+            "A) F(x) = 2x^3 - 2x^2 + 5x + 8",
+            "B) F(x) = 2x^3 - 2x^2 + 5x + 3",
+            "C) F(x) = 2x^3 - 2x^2 + 5x"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Integra para hallar 2x^3 - 2x^2 + 5x + C, luego sustituye x = 1 e iguala el resultado a 8 para despejar C.",
+        "explanation": "F(x) = 2x^3 - 2x^2 + 5x + C. Evaluando en 1: 2(1) - 2(1) + 5(1) + C = 8 -> 5 + C = 8 -> C = 3."
+    },
+    {
+        "id": "q_35",
+        "topic": "Taller 1 - Cinemática y Condiciones Iniciales",
+        "prompt": "Una partícula tiene aceleración a(t) = 12t - 6 m/s^2 y velocidad inicial v(0) = 5 m/s. ¿Cuál es su función velocidad v(t)?",
+        "options": [
+            "A) v(t) = 6t^2 - 6t + 5",
+            "B) v(t) = 12t^2 - 6t + 5",
+            "C) v(t) = 6t^2 - 6t"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: La velocidad es la integral de la aceleración: v(t) = integral de (12t - 6) dt. Usa v(0) = 5 para hallar C.",
+        "explanation": "Integrando 12t - 6 obtenemos 6t^2 - 6t + C. Como v(0) = 5, C = 5, quedando v(t) = 6t^2 - 6t + 5."
+    },
+    {
+        "id": "q_36",
+        "topic": "Taller 1 - Regla de la Potencia Directa",
+        "prompt": "Calcula y simplifica la integral indefinida de (8x^3 - 9x^2 + 4x - 7) dx:",
+        "options": [
+            "A) 8x^4 - 9x^3 + 4x^2 - 7x + C",
+            "B) 24x^2 - 18x + 4 + C",
+            "C) 2x^4 - 3x^3 + 2x^2 - 7x + C"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Aplica x^(n+1)/(n+1) a cada término: 8(x^4/4) - 9(x^3/3) + 4(x^2/2) - 7x + C.",
+        "explanation": "Simplificando coeficientes: (8/4)x^4 - (9/3)x^3 + (4/2)x^2 - 7x + C = 2x^4 - 3x^3 + 2x^2 - 7x + C."
+    },
+    {
+        "id": "q_37",
+        "topic": "Taller 1 - Manipulación Algebraica Previa",
+        "prompt": "Sin usar sustitución, resuelve la integral de [(x^2 - 9) / (x - 3)] dx para x distinto de 3:",
+        "options": [
+            "A) (1/2)x^2 - 3x + C",
+            "B) (1/2)x^2 + 3x + C",
+            "C) ln|x - 3| + C"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Factoriza la diferencia de cuadrados en el numerador: x^2 - 9 = (x - 3)(x + 3) y simplifica antes de integrar.",
+        "explanation": "(x - 3)(x + 3)/(x - 3) = x + 3. Al integrar (x + 3) dx se obtiene (1/2)x^2 + 3x + C."
+    },
+    {
+        "id": "q_38",
+        "topic": "Taller 1 - Identidad Pitagórica Previa",
+        "prompt": "Simplifica e integra [(1 - sen^2(x)) / cos(x)] dx:",
+        "options": [
+            "A) sen(x) + C",
+            "B) -sen(x) + C",
+            "C) cos(x) + C"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Por identidad pitagórica, 1 - sen^2(x) = cos^2(x). Simplifica con el cos(x) del denominador.",
+        "explanation": "cos^2(x) / cos(x) = cos(x). La integral inmediata de cos(x) dx es sen(x) + C."
+    },
+    {
+        "id": "q_39",
+        "topic": "Taller 2 - Sustitución Simple Algebraica",
+        "prompt": "Calcula la integral indefinida de 6x * (3x^2 - 5)^4 dx:",
+        "options": [
+            "A) 6 * (3x^2 - 5)^5 / 5 + C",
+            "B) (3x^2 - 5)^4 + C",
+            "C) (3x^2 - 5)^5 / 5 + C"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Toma u = 3x^2 - 5. Observa que su derivada exacta du = 6x dx ya está completa afuera.",
+        "explanation": "Con u = 3x^2 - 5 y du = 6x dx, queda integral de u^4 du = u^5 / 5 + C = (3x^2 - 5)^5 / 5 + C."
+    },
+    {
+        "id": "q_40",
+        "topic": "Taller 2 - Sustitución en Logarítmicas",
+        "prompt": "Resuelve la integral de [(ln(x))^3 / x] dx:",
+        "options": [
+            "A) 3 * (ln(x))^2 + C",
+            "B) (ln(x))^4 / 4 + C",
+            "C) (ln(x))^4 / (4x) + C"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Elige u = ln(x), cuya derivada es du = (1/x) dx.",
+        "explanation": "Sustituyendo u = ln(x) y du = dx/x obtenemos integral de u^3 du = u^4 / 4 + C = (ln(x))^4 / 4 + C."
+    },
+    {
+        "id": "q_41",
+        "topic": "Taller 2 - Sustitución Trigonométrica/Logarítmica",
+        "prompt": "¿Cuál es el resultado de integrar [sec^2(x) / (tan(x) + 5)] dx?",
+        "options": [
+            "A) ln|tan(x) + 5| + C",
+            "B) (tan(x) + 5)^2 / 2 + C",
+            "C) sec(x) * tan(x) + C"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Toma u = tan(x) + 5. Arriba tienes exactamente su derivada: du = sec^2(x) dx.",
+        "explanation": "La integral se transforma en integral de (1/u) du = ln|u| + C = ln|tan(x) + 5| + C."
+    },
+    {
+        "id": "q_42",
+        "topic": "Taller 2 - Integración por Partes Directa",
+        "prompt": "Calcula la integral de x * e^(3x) dx usando integración por partes:",
+        "options": [
+            "A) x*e^(3x) - e^(3x) + C",
+            "B) (x/3)e^(3x) + (1/9)e^(3x) + C",
+            "C) (x/3)e^(3x) - (1/9)e^(3x) + C"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Por ILATE, u = x (du = dx) y dv = e^(3x) dx (v = e^(3x)/3). Aplica u*v - integral(v du).",
+        "explanation": "u*v - integral(v du) = x*e^(3x)/3 - integral(e^(3x)/3 dx) = (x/3)e^(3x) - (1/9)e^(3x) + C."
+    },
+    {
+        "id": "q_43",
+        "topic": "Taller 2 - Integración por Partes (Logaritmo)",
+        "prompt": "Aplicando u = ln(5x) y dv = dx, ¿cuál es la integral de ln(5x) dx?",
+        "options": [
+            "A) x * ln(5x) - 5x + C",
+            "B) x * ln(5x) - x + C",
+            "C) 1 / (5x) + C"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Por regla de la cadena, du = (5 / 5x) dx = (1/x) dx, mientras que v = x. Al multiplicar v * du se cancela la x.",
+        "explanation": "u*v - integral(v du) = x*ln(5x) - integral(x * (1/x) dx) = x*ln(5x) - integral(1 dx) = x*ln(5x) - x + C."
+    },
+    {
+        "id": "q_44",
+        "topic": "Taller 2 - Métodos Combinados",
+        "prompt": "Para resolver la integral de e^(raíz(x)) dx según la guía del Taller 2, ¿qué secuencia de métodos funciona?",
+        "options": [
+            "A) Primero sustitución t = raíz(x) (con dx = 2t dt) y luego integración por partes a 2t * e^t dt",
+            "B) Fracciones parciales directas",
+            "C) Ángulo mitad trigonométrico"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Si t = raíz(x), entonces x = t^2 y dx = 2t dt, convirtiendo la raíz en un producto algebraico por exponencial.",
+        "explanation": "Con t = raíz(x) y dx = 2t dt queda integral de 2t*e^t dt, que se resuelve limpio por partes: 2e^(raíz(x))*(raíz(x) - 1) + C."
+    },
+    {
+        "id": "q_45",
+        "topic": "Taller 3 - Potencias Impares de Seno",
+        "prompt": "Calcula la integral indefinida de sen^3(x) dx:",
+        "options": [
+            "A) sen^4(x)/4 + C",
+            "B) cos(x) - cos^3(x)/3 + C",
+            "C) -cos(x) + cos^3(x)/3 + C"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Reescribe como (1 - cos^2(x)) * sen(x) dx y haz la sustitución u = cos(x) con du = -sen(x) dx.",
+        "explanation": "Queda integral de -(1 - u^2) du = -u + u^3/3 + C = -cos(x) + cos^3(x)/3 + C."
+    },
+    {
+        "id": "q_46",
+        "topic": "Taller 3 - Reducción de Potencia (Ángulo Medio)",
+        "prompt": "Resuelve la integral de sen^2(3x) dx usando identidad de reducción de potencia:",
+        "options": [
+            "A) x/2 - sen(3x)/6 + C",
+            "B) x/2 - sen(6x)/12 + C",
+            "C) sen^3(3x)/9 + C"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Usa sen^2(A) = [1 - cos(2A)] / 2. Como A = 3x, el ángulo doble 2A pasa a ser 6x.",
+        "explanation": "Integral de [1 - cos(6x)]/2 dx = (1/2)[x - sen(6x)/6] + C = x/2 - sen(6x)/12 + C."
+    },
+    {
+        "id": "q_47",
+        "topic": "Taller 3 - Potencias de Tangente y Secante",
+        "prompt": "Calcula la integral de tan^2(x) * sec^4(x) dx:",
+        "options": [
+            "A) tan^3(x)/3 + tan^5(x)/5 + C",
+            "B) sec^5(x)/5 + C",
+            "C) tan^3(x)/3 + C"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Secante tiene exponente par (4). Aparta sec^2(x) dx para du, convierte el otro sec^2(x) en 1 + tan^2(x) y usa u = tan(x).",
+        "explanation": "Con u = tan(x), queda integral de u^2(1 + u^2) du = integral de (u^2 + u^4) du = tan^3(x)/3 + tan^5(x)/5 + C."
+    },
+    {
+        "id": "q_48",
+        "topic": "Taller 3 - Producto a Suma con Ángulos Distintos",
+        "prompt": "Para integrar sen(5x) * cos(2x) dx, ¿en qué suma se transforma el integrando?",
+        "options": [
+            "A) (1/2) * [cos(3x) - cos(7x)]",
+            "B) sen(10x)",
+            "C) (1/2) * [sen(3x) + sen(7x)]"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Identidad de producto a suma: sen(A)cos(B) = (1/2)[sen(A - B) + sen(A + B)] con A = 5x y B = 2x.",
+        "explanation": "Restando y sumando ángulos: A - B = 3x y A + B = 7x, dando (1/2)[sen(3x) + sen(7x)]."
+    },
+    {
+        "id": "q_49",
+        "topic": "Taller 3 - Sustitución Trigonométrica Directa",
+        "prompt": "Para resolver la integral de [raíz(x^2 - 16) / x] dx (con x > 4), ¿qué sustitución trigonométrica debes plantear?",
+        "options": [
+            "A) x = 4 * sen(theta)",
+            "B) x = 4 * sec(theta)",
+        "C) x = 4 * tan(theta)"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: El radical tiene la forma raíz(x^2 - a^2) con a = 4; como x precede al menos, x es la hipotenusa (usa secante).",
+        "explanation": "Con x = 4*sec(theta), la raíz se convierte en raíz(16*(sec^2(theta) - 1)) = 4*tan(theta)."
+    },
+    {
+        "id": "q_50",
+        "topic": "Taller 3 - Completación de Cuadrado en Radical",
+        "prompt": "Antes de aplicar sustitución trigonométrica en dx / raíz(x^2 + 6x + 13), ¿cómo queda el radicando al completar el cuadrado?",
+        "options": [
+            "A) (x + 3)^2 + 4",
+            "B) (x + 6)^2 + 13",
+            "C) (x + 3)^2 - 4"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Toma la mitad de 6 (que es 3) y elévala al cuadrado (9): separa 13 como 9 + 4.",
+        "explanation": "x^2 + 6x + 13 = (x^2 + 6x + 9) + 4 = (x + 3)^2 + 2^2, listo para sustituir x + 3 = 2*tan(theta)."
+    },
+    {
+        "id": "q_51",
+        "topic": "Taller 4 - Fracciones Parciales (Caso I)",
+        "prompt": "Al descomponer (5x + 1) / [(x - 1)(x + 2)] = A/(x - 1) + B/(x + 2), ¿cuáles son los valores exactos de A y B?",
+        "options": [
+            "A) A = 5 y B = 1",
+            "B) A = 3 y B = 2",
+            "C) A = 2 y B = 3"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: 5x + 1 = A(x + 2) + B(x - 1). Evalúa en las raíces x = 1 y x = -2 para hallar A y B rápido.",
+        "explanation": "Si x = 1: 6 = 3A -> A = 2. Si x = -2: -9 = -3B -> B = 3. La integral da 2*ln|x - 1| + 3*ln|x + 2| + C."
+    },
+    {
+        "id": "q_52",
+        "topic": "Taller 4 - Fracciones Parciales (Caso II Repetidos)",
+        "prompt": "Calcula la integral de (3x + 5) / (x + 1)^2 dx descomponiendo como A/(x + 1) + B/(x + 1)^2:",
+        "options": [
+            "A) 3 * ln|x + 1| + 2 * ln|(x + 1)^2| + C",
+            "B) 3 * ln|x + 1| - 2 / (x + 1) + C",
+            "C) 5 * ln|x + 1| - 3 / (x + 1) + C"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: 3x + 5 = A(x + 1) + B. Con x = -1 hallas B = 2, y comparando el coeficiente de x hallas A = 3.",
+        "explanation": "Integrando 3/(x + 1) + 2/(x + 1)^2 obtenemos 3*ln|x + 1| - 2/(x + 1) + C."
+    },
+    {
+        "id": "q_53",
+        "topic": "Taller 4 - Fracciones Parciales (Caso III Irreducibles)",
+        "prompt": "¿Cuál es el planteamiento correcto en fracciones parciales para (2x^2 - x + 4) / [x * (x^2 + 4)]?",
+        "options": [
+            "A) A / x + (Bx + C) / (x^2 + 4)",
+            "B) A / x + B / (x^2 + 4)",
+            "C) A / x + B / (x + 2) + C / (x - 2)"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: x es un factor lineal (constante A) y x^2 + 4 es cuadrático irreducible en los reales (binomio lineal Bx + C).",
+        "explanation": "El factor lineal x recibe A y el cuadrático irreducible x^2 + 4 recibe Bx + C (con A=1, B=1, C=-1)."
+    },
+    {
+        "id": "q_54",
+        "topic": "Taller 4 - Fracciones Racionales Impropias",
+        "prompt": "¿Qué paso previo es obligatorio antes de usar fracciones parciales en la integral de (x^3 + x) / (x - 1) dx?",
+        "options": [
+            "A) Completar el cuadrado en x - 1",
+            "B) Aplicar integración por partes",
+            "C) Efectuar la división larga de polinomios porque el grado del numerador (3) es mayor que el del denominador (1)"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Las fracciones parciales solo aplican a fracciones propias (grado numerador < grado denominador).",
+        "explanation": "Al dividir (x^3 + x) entre (x - 1) se obtiene x^2 + x + 2 + 2/(x - 1), que ya se integra término a término."
+    },
+    {
+        "id": "q_55",
+        "topic": "Taller 4 - Sustitución Racionalizante",
+        "prompt": "En la integral de [e^x / (e^(2x) - 4)] dx, al sustituir u = e^x (du = e^x dx), ¿qué integral racional obtienes?",
+        "options": [
+            "A) Integral de u du / (u^2 - 4)",
+            "B) Integral de du / [(u - 2)(u + 2)]",
+            "C) Integral de du / (2u - 4)"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Recuerda que e^(2x) = (e^x)^2 = u^2, y el numerador e^x dx completo se convierte en du.",
+        "explanation": "Queda du / (u^2 - 4) = du / [(u - 2)(u + 2)], un Caso I de fracciones parciales con factores lineales distintos."
+    },
+    {
+        "id": "q_56",
+        "topic": "Taller 5 - Primer Teorema Fundamental del Cálculo",
+        "prompt": "Si G(x) = integral desde 1 hasta x de raíz(t^3 + 4) dt, ¿cuánto vale exactamente la derivada G'(2)?",
+        "options": [
+            "A) 2 * raíz(3) (equivalente a raíz de 12)",
+            "B) raíz(5)",
+            "C) 12"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Por el Primer TFC, G'(x) = raíz(x^3 + 4). Solo evalúa esa expresión en x = 2.",
+        "explanation": "G'(x) = raíz(x^3 + 4). En x = 2: G'(2) = raíz(2^3 + 4) = raíz(8 + 4) = raíz(12) = 2*raíz(3)."
+    },
+    {
+        "id": "q_57",
+        "topic": "Taller 5 - Primer TFC con Regla de la Cadena",
+        "prompt": "Halla la derivada F'(x) de la función F(x) = integral desde 0 hasta x^2 de e^(-t^2) dt:",
+        "options": [
+            "A) e^(-x^4)",
+            "B) -2x * e^(-x^2)",
+            "C) 2x * e^(-x^4)"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Evalúa el integrando en el límite superior (t = x^2) y multiplica por la derivada interna del límite (2x).",
+        "explanation": "Sustituyendo t = x^2 queda e^(-(x^2)^2) = e^(-x^4), y por regla de la cadena multiplicamos por (x^2)' = 2x."
+    },
+    {
+        "id": "q_58",
+        "topic": "Taller 5 - Integral Definida con Valor Absoluto",
+        "prompt": "Calcula el valor exacto de la integral definida desde 0 hasta 4 de |x - 2| dx:",
+        "options": [
+            "A) 0",
+            "B) 4",
+            "C) 2"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Separa en el vértice x = 2: de 0 a 2 integra (2 - x) y de 2 a 4 integra (x - 2) (dos triángulos de base 2 y altura 2).",
+        "explanation": "En [0, 2] el área es 2 y en [2, 4] el área también es 2. Total = 2 + 2 = 4."
+    },
+    {
+        "id": "q_59",
+        "topic": "Taller 5 - Simetría de Funciones Pares e Impares",
+        "prompt": "Al evaluar la integral de -pi/4 a pi/4 de [x^3*cos(x) + sec^2(x)] dx, ¿qué ocurre con el término x^3*cos(x)?",
+        "options": [
+        "A) Su integral vale 0 por ser una función impar en un intervalo simétrico [-a, a]",
+        "B) Se duplica",
+        "C) Diverge a infinito"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: x^3 es impar y cos(x) es par; impar por par da función impar. ¿Cuánto suma una impar entre -a y a?",
+        "explanation": "Por simetría impar, integral de x^3*cos(x) vale 0, y solo integras sec^2(x): [tan(x)] de -pi/4 a pi/4 = 1 - (-1) = 2."
+    },
+    {
+        "id": "q_60",
+        "topic": "Taller 5 - Valor Promedio de una Función",
+        "prompt": "Calcula el valor promedio f_prom de f(x) = 3x^2 - 2x + 1 en el intervalo [0, 3]:",
+        "options": [
+            "A) 21",
+            "B) 9",
+            "C) 7"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: f_prom = [1 / (b - a)] * integral de 0 a 3 de (3x^2 - 2x + 1) dx. ¡No olvides dividir entre (3 - 0)!",
+        "explanation": "La integral es [x^3 - x^2 + x] de 0 a 3 = 27 - 9 + 3 = 21. Dividiendo entre (3 - 0) = 3, f_prom = 21 / 3 = 7."
+    },
+    {
+        "id": "q_61",
+        "topic": "Taller 5 - Definida por Sustitución (Cambio de Límites)",
+        "prompt": "Evalúa la integral definida de 0 a 1 de 6x * (x^2 + 1)^3 dx cambiando los límites a u = x^2 + 1:",
+        "options": [
+            "A) 15 / 4",
+            "B) 45 / 4 (es decir, 11.25)",
+            "C) 16"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Con u = x^2 + 1 (du = 2x dx, así que 6x dx = 3 du), los límites x=0 y x=1 pasan a u=1 y u=2. Integra 3*u^3 de 1 a 2.",
+        "explanation": "Queda 3 * [u^4 / 4] evaluado de 1 a 2 = (3/4) * (16 - 1) = 45/4 = 11.25."
+    },
+    {
+        "id": "q_62",
+        "topic": "Taller 5 - Definida por Partes",
+        "prompt": "Calcula la integral definida desde 0 hasta pi/2 de x * sen(x) dx:",
+        "options": [
+            "A) 1",
+            "B) pi / 2",
+            "C) 0"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Con u = x y dv = sen(x) dx (v = -cos(x)), queda [-x*cos(x) + sen(x)] evaluado de 0 a pi/2.",
+        "explanation": "En pi/2: -(pi/2)*cos(pi/2) + sen(pi/2) = 0 + 1 = 1. En 0: 0 + 0 = 0. Resultado exacto = 1."
+    },
+    {
+        "id": "q_63",
+        "topic": "Taller 5 - Interpretación Geométrica de Radical",
+        "prompt": "La integral definida de 0 a 2 de raíz(4 - x^2) dx representa un cuarto de círculo de radio r = 2. ¿Cuál es su valor exacto?",
+        "options": [
+            "A) 2 * pi",
+            "B) 4 * pi",
+            "C) pi"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: El área de un círculo completo de radio r = 2 es pi * r^2 = 4*pi. En [0, 2] tomas solo el primer cuadrante (1/4).",
+        "explanation": "Un cuarto del área de radio 2 es (1/4) * pi * (2)^2 = pi (lo mismo que da sustituir x = 2*sen(theta))."
+    },
+    {
+        "id": "q_64",
+        "topic": "Taller 6 - Área Bajo una Parábola",
+        "prompt": "Halla el área exacta encerrada entre la parábola f(x) = 4x - x^2 y el eje X en el intervalo [0, 4]:",
+        "options": [
+            "A) 16 / 3",
+            "B) 32 / 3",
+            "C) 16"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: En [0, 4] la parábola es positiva. Evalúa [2x^2 - x^3/3] en x = 4 y en x = 0.",
+        "explanation": "2(4)^2 - (4)^3/3 = 32 - 64/3 = (96 - 64)/3 = 32/3 unidades cuadradas."
+    },
+    {
+        "id": "q_65",
+        "topic": "Taller 6 - Área Geométrica Total con Cambio de Signo",
+        "prompt": "Calcula el área geométrica TOTAL entre f(x) = cos(x) y el eje X en [0, pi] (integral de |cos(x)|):",
+        "options": [
+            "A) 2",
+            "B) 0",
+            "C) 1"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: cos(x) cruza el eje en pi/2: es positivo en [0, pi/2] y negativo en [pi/2, pi]. Suma ambas áreas en positivo.",
+        "explanation": "De 0 a pi/2 da sen(pi/2) - sen(0) = 1. De pi/2 a pi el valor absoluto aporta otro 1. Área total = 1 + 1 = 2."
+    },
+    {
+        "id": "q_66",
+        "topic": "Taller 6 - Área entre Parábola y Recta",
+        "prompt": "Para hallar el área encerrada entre y = 6 - x^2 y la recta y = x, ¿cuáles son las abscisas de intersección (límites a y b)?",
+        "options": [
+            "A) x = -2 y x = 3",
+            "B) x = 0 y x = 6",
+            "C) x = -3 y x = 2"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Iguala las curvas: 6 - x^2 = x -> x^2 + x - 6 = 0, y factoriza (x + 3)(x - 2) = 0.",
+        "explanation": "Las raíces de (x + 3)(x - 2) = 0 son x = -3 y x = 2; integrando (6 - x^2 - x) de -3 a 2 el área da 125/6."
+    },
+    {
+        "id": "q_67",
+        "topic": "Taller 6 - Área Integrando Respecto a Y",
+        "prompt": "Al calcular el área entre las parábolas horizontales x = y^2 - 2 y x = 6 - y^2 integrando respecto a y, ¿cuál es el área exacta?",
+        "options": [
+            "A) 32 / 3",
+            "B) 64 / 3",
+            "C) 16"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Iguala y^2 - 2 = 6 - y^2 -> 2y^2 = 8 -> y = -2 y y = 2. Integra (Derecha - Izquierda) = (8 - 2y^2) dy de -2 a 2.",
+        "explanation": "Integral de -2 a 2 de (8 - 2y^2) dy = 2 * [8y - (2/3)y^3] de 0 a 2 = 2 * (16 - 16/3) = 2 * (32/3) = 64/3."
+    },
+    {
+        "id": "q_68",
+        "topic": "Taller 6 - Longitud de Arco Exacta",
+        "prompt": "Halla la longitud de arco exacta de la curva y = (2/3)x^(3/2) + 1 en el intervalo 0 <= x <= 3:",
+        "options": [
+            "A) 14 / 3",
+            "B) 7 / 3",
+            "C) 6"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: Deriva: y' = x^(1/2). Entonces raíz(1 + (y')^2) = raíz(1 + x). Integra (1 + x)^(1/2) desde 0 hasta 3.",
+        "explanation": "Integral de 0 a 3 de (1 + x)^(1/2) dx = [(2/3)(1 + x)^(3/2)] de 0 a 3 = (2/3)(4^(3/2) - 1) = (2/3)(8 - 1) = 14/3."
+    },
+    {
+        "id": "q_69",
+        "topic": "Taller 7 - Sólidos de Revolución (Discos)",
+        "prompt": "Calcula el volumen al girar la región bajo y = raíz(x) entre x = 0 y x = 4 alrededor del eje X:",
+        "options": [
+            "A) 4 * pi",
+            "B) 16 * pi",
+            "C) 8 * pi"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Método de discos: V = pi * integral de 0 a 4 de [raíz(x)]^2 dx = pi * integral de 0 a 4 de x dx.",
+        "explanation": "V = pi * [x^2 / 2] evaluado de 0 a 4 = pi * (16 / 2) = 8*pi unidades cúbicas."
+    },
+    {
+        "id": "q_70",
+        "topic": "Taller 7 - Sólidos de Revolución (Arandelas)",
+        "prompt": "Halla el volumen generado al rotar la región encerrada entre y = raíz(x) y y = x^2 alrededor del eje X:",
+        "options": [
+            "A) pi / 2",
+            "B) 3 * pi / 10",
+            "C) 2 * pi / 15"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Se cortan en [0, 1]. Arandelas: R_ext = raíz(x) y r_int = x^2. Integra pi * [(raíz(x))^2 - (x^2)^2] = pi * (x - x^4) de 0 a 1.",
+        "explanation": "V = pi * [x^2/2 - x^5/5] de 0 a 1 = pi * (1/2 - 1/5) = 3*pi / 10."
+    },
+    {
+        "id": "q_71",
+        "topic": "Taller 7 - Arandelas con Eje Paralelo Desplazado",
+        "prompt": "Si rotas una curva y = f(x) (con f(x) >= 1) alrededor de la recta horizontal y = -1, ¿cuál es el radio medido desde el eje de giro?",
+        "options": [
+            "A) R(x) = f(x) + 1",
+            "B) R(x) = f(x) - 1",
+        "C) R(x) = f(x)"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: La distancia vertical entre una altura positiva y = f(x) y la recta inferior y = -1 es f(x) - (-1).",
+        "explanation": "Al estar el eje en y = -1 (una unidad debajo del eje X), cada punto suma 1 unidad extra de distancia: R(x) = f(x) + 1."
+    },
+    {
+        "id": "q_72",
+        "topic": "Taller 7 - Cascarones Cilíndricos",
+        "prompt": "Usando cascarones cilíndricos (V = 2*pi * integral de x*f(x) dx), halla el volumen de y = 2x - x^2 (con y >= 0) al girar alrededor del eje Y:",
+        "options": [
+            "A) 4 * pi / 3",
+            "B) 2 * pi",
+            "C) 8 * pi / 3"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: La parábola corta al eje X en 0 y 2. Integra 2*pi * x*(2x - x^2) = 2*pi * (2x^2 - x^3) desde 0 hasta 2.",
+        "explanation": "V = 2*pi * [(2/3)x^3 - x^4/4] de 0 a 2 = 2*pi * (16/3 - 4) = 2*pi * (4/3) = 8*pi / 3."
+    },
+    {
+        "id": "q_73",
+        "topic": "Taller 7 - Área Superficial de Zona Esférica",
+        "prompt": "Calcula el área superficial generada al girar el arco de círculo y = raíz(4 - x^2) para -1 <= x <= 1 alrededor del eje X:",
+        "options": [
+            "A) 4 * pi",
+            "B) 8 * pi",
+            "C) 16 * pi"
+        ],
+            "correct_index": 1,
+            "hint": "Pista: En un círculo de radio r = 2, el producto f(x)*raíz(1 + [f'(x)]^2) se simplifica exactamente al radio constante 2.",
+            "explanation": "S = 2*pi * integral de -1 a 1 de 2 dx = 4*pi * [x] de -1 a 1 = 4*pi * (1 - (-1)) = 8*pi."
+    },
+    {
+        "id": "q_74",
+        "topic": "Taller 8 - Trabajo por Fuerza Variable",
+        "prompt": "Una fuerza F(x) = 3x^2 + 4x + 5 N mueve una partícula desde x = 1 m hasta x = 4 m. ¿Cuánto trabajo total realiza?",
+        "options": [
+            "A) 108 Joules",
+            "B) 84 Joules",
+            "C) 96 Joules"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: W = integral de 1 a 4 de (3x^2 + 4x + 5) dx = [x^3 + 2x^2 + 5x] evaluado entre 1 y 4.",
+        "explanation": "En x = 4: 64 + 32 + 20 = 116. En x = 1: 1 + 2 + 5 = 8. Trabajo total W = 116 - 8 = 108 J."
+    },
+    {
+        "id": "q_75",
+        "topic": "Taller 8 - Ley de Hooke en Resortes",
+        "prompt": "Un resorte de 20 cm naturales requiere 40 N para mantenerse en 25 cm (x = 0.05 m). ¿Cuál es su constante k y el trabajo para estirarlo de 20 cm a 30 cm?",
+        "options": [
+            "A) k = 800 N/m y W = 8 Joules",
+            "B) k = 8 N/m y W = 40 Joules",
+            "C) k = 800 N/m y W = 4 Joules"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: Convierte a metros: 40 = k*(0.05) -> k = 800 N/m. Luego integra 800x dx desde x = 0 hasta x = 0.10 m.",
+        "explanation": "k = 40 / 0.05 = 800 N/m. Trabajo de 0 a 0.10 m: W = [400x^2] de 0 a 0.1 = 400 * (0.01) = 4 Joules."
+    },
+    {
+        "id": "q_76",
+        "topic": "Taller 8 - Trabajo al Recoger un Cable Colgante",
+        "prompt": "Un cable de 20 m y peso lineal 15 N/m cuelga desde una azotea. ¿Cuánto trabajo cuesta subir todo el cable a la azotea?",
+        "options": [
+            "A) 300 Joules",
+            "B) 3000 Joules",
+            "C) 6000 Joules"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Un trozo dy ubicado a distancia y del borde pesa 15 dy y debe subir y metros: W = integral de 0 a 20 de 15y dy.",
+        "explanation": "W = 15 * [y^2 / 2] evaluado de 0 a 20 = 15 * (400 / 2) = 15 * 200 = 3000 Joules."
+    },
+    {
+        "id": "q_77",
+        "topic": "Taller 8 - Fuerza Hidrostática en Placa Sumergida",
+        "prompt": "Una placa rectangular de 3 m de ancho y 2 m de alto está vertical en agua (peso específico 9800 N/m^3) con su borde superior a 1 m de profundidad. ¿Qué fuerza soporta?",
+        "options": [
+            "A) 117 600 Newtons",
+            "B) 58 800 Newtons",
+            "C) 88 200 Newtons"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: La profundidad y va desde y = 1 m hasta y = 3 m, con ancho constante w(y) = 3. Integra 9800 * y * 3 dy de 1 a 3.",
+        "explanation": "F = 29400 * [y^2 / 2] de 1 a 3 = 14700 * (9 - 1) = 14700 * 8 = 117 600 N."
+    },
+    {
+        "id": "q_78",
+        "topic": "Taller 8 - Equilibrio y Excedente del Consumidor (Lineal)",
+        "prompt": "Para demanda p_d(q) = 60 - 0.5q y oferta p_s(q) = 15 + 0.4q, el equilibrio es q_e = 50, p_e = 35. ¿Cuál es el Excedente del Consumidor?",
+        "options": [
+            "A) 500 dólares",
+            "B) 1250 dólares",
+            "C) 625 dólares"
+        ],
+        "correct_index": 2,
+        "hint": "Pista: EC = integral de 0 a 50 de [(60 - 0.5q) - 35] dq = integral de 0 a 50 de (25 - 0.5q) dq.",
+        "explanation": "EC = [25q - 0.25q^2] evaluado de 0 a 50 = 25(50) - 0.25(2500) = 1250 - 625 = 625 dólares."
+    },
+    {
+        "id": "q_79",
+        "topic": "Taller 8 - Punto de Equilibrio Cuadrático",
+        "prompt": "Dadas la demanda p_d(q) = 80 - q^2 y la oferta p_s(q) = 20 + 4q (con q > 0), ¿cuál es el punto de equilibrio (q_e, p_e)?",
+        "options": [
+            "A) q_e = 10 unidades y p_e = 60 dólares",
+            "B) q_e = 6 unidades y p_e = 44 dólares",
+            "C) q_e = 4 unidades y p_e = 36 dólares"
+        ],
+        "correct_index": 1,
+        "hint": "Pista: Iguala 80 - q^2 = 20 + 4q -> q^2 + 4q - 60 = 0 -> (q + 10)(q - 6) = 0 y toma la cantidad positiva.",
+        "explanation": "La cantidad positiva es q_e = 6, y el precio de equilibrio es p_e = 20 + 4(6) = 44 dólares."
+    },
+    {
+        "id": "q_80",
+        "topic": "Taller 8 - Valor Presente de Flujo Continuo",
+        "prompt": "Un proyecto genera un flujo constante R(t) = 12 000 dólares/año durante T = 5 años a una tasa continua r = 0.06. ¿Qué integral plantea su Valor Presente?",
+        "options": [
+            "A) Integral de 0 a 5 de 12 000 * e^(-0.06t) dt",
+            "B) Integral de 0 a 5 de 12 000 * e^(+0.06t) dt",
+            "C) 12 000 * 5 * e^(-0.06)"
+        ],
+        "correct_index": 0,
+        "hint": "Pista: El Valor Presente descuenta el flujo continuo R(t) multiplicando por e^(-r*t) entre 0 y T.",
+        "explanation": "VP = integral de 0 a 5 de 12000*e^(-0.06t) dt = 200000*(1 - e^(-0.30)), aproximadamente 51 836.36 dólares."
+    }
+]
