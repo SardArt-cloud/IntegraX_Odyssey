@@ -11,6 +11,8 @@ class Player:
         self.motto = faction_data["motto"]
         self.relic = faction_data["relic"]
         self.color = faction_data["color"]
+        self.correct_answers = 0
+        self.total_attempts = 0
 
         # Estado de juego principal
         self.square = 1
