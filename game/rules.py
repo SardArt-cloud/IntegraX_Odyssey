@@ -29,9 +29,9 @@ def resolve_correct_answer_events(player):
         player.square = LADDERS[old_sq]
         events.append(f"¡Portal de Ascenso! Sube de la {old_sq} a la {player.square}.")
     elif player.square in SLIDES:
-        old_sq = player.square
-        player.square = SLIDES[old_sq]
-        events.append(f"¡Fractura de Riemann! Resbala de la {old_sq} a la {player.square}.")
+        events.append(
+            f"¡Fractura estabilizada! Respondiste bien y evitas caer por el tobogán en la casilla {player.square}."
+        )
 
     # Escalera dinámica, bono después de 3 aciertos (racha)
     if player.streak >= 3:
@@ -47,16 +47,26 @@ def resolve_correct_answer_events(player):
 
     return events
 
-def resolve_wrong_answer_events(player):
+def resolve_wrong_answer_events(player, attempted_square, previous_square, die_value):
     # Si el jugador llega a 0 vidas, aparece un tobogán dinámico y restaura las 3 vidas
     events = []
 
+    if attempted_square in SLIDES:
+        dest_sq = SLIDES[attempted_square]
+        player.square = dest_sq
+        events.append(
+            f"¡Fractura de Riemann! Al fallar en la {attempted_square} resbalas hasta la casilla {dest_sq}."
+        )
+    else:
+        player.square = previous_square
+        events.append(f"Regresas a tu casilla anterior ({previous_square}).")
+
     if player.lives <= 0:
         old_sq = player.square
-        player.square = max(1, player.square - 8)
+        player.square = max(1, player.square - die_value)
         player.lives = 3
         events.append(
-            f"¡Sin vidas! Tobogán de emergencia: retrocede de {old_sq} a {player.square}"
+            f"¡Sin vidas! Colapso adicional de {old_sq} a {player.square}"
             f"y restaura 3 vidas."
         )
 

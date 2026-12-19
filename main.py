@@ -260,14 +260,13 @@ def answer_current_question(option_idx):
     else:
         current_player.streak = 0
         current_player.lives -= 1
-        current_player.square = previous_square
-
-
+        
         base_msg = (
-            f"Incorrecto. {current_player.leader} vuelve a la casilla {previous_square} "
-            f"y pierde 1 vida (vidas: {max(0, current_player.lives)})."
+            f"Incorrecto. {current_player.leader} pierde 1 vida (vidas: {max(0, current_player.lives)})."
         )
-        extra_events = resolve_wrong_answer_events(current_player)
+        extra_events = resolve_wrong_answer_events(
+            current_player, candidate_square, previous_square, current_die_value
+        )
         if extra_events:
             feedback_message = base_msg + " " + " ".join(extra_events)
         else:
