@@ -1,6 +1,7 @@
 from collections import deque
 import math
 from pathlib import Path
+import sys
 import pygame
 
 _IMAGE_CACHE = {}
@@ -24,12 +25,45 @@ def _store_cache(key, value):
     return value
 
 
+def _get_image_dirs():
+    roots = []
+    if getattr(sys, "frozen", False):
+        if hasattr(sys, "_MEIPASS"):
+            roots.append(Path(sys._MEIPASS))
+        exe_dir = Path(sys.executable).resolve().parent
+        roots.append(exe_dir)
+        roots.append(exe_dir / "_internal")
+    roots.append(Path(__file__).resolve().parent.parent)
+    roots.append(Path.cwd())
+
+    dirs = []
+    seen = set()
+    for root in roots:
+        for sub in (root / "assets" / "images", root / "assets", root / "images"):
+            try:
+                resolved = sub.resolve()
+            except OSError:
+                resolved = sub
+            if resolved not in seen and sub.is_dir():
+                seen.add(resolved)
+                dirs.append(sub)
+    return dirs
+
+
 def _find_image_file(stem_name):
-    base_dir = Path("assets/images")
-    for ext in (".png", ".jpg", ".jpeg", ".webp", ".ico"):
-        candidate = base_dir / f"{stem_name}{ext}"
-        if candidate.exists():
-            return candidate
+    exts = (".png", ".jpg", ".jpeg", ".webp", ".ico")
+    for base_dir in _get_image_dirs():
+        for ext in exts:
+            candidate = base_dir / f"{stem_name}{ext}"
+            if candidate.exists():
+                return candidate
+        target_lower = Path(stem_name).name.lower()
+        try:
+            for item in base_dir.iterdir():
+                if item.is_file() and item.stem.lower() == target_lower and item.suffix.lower() in exts:
+                    return item
+        except OSError:
+            pass
     return None
 
 

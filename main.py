@@ -1,7 +1,15 @@
 import ctypes
 import math
+import os
 import sys
+from pathlib import Path
 import pygame
+
+if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+    BASE_DIR = Path(sys._MEIPASS)
+else:
+    BASE_DIR = Path(__file__).resolve().parent
+os.chdir(BASE_DIR)
 
 if sys.platform == "win32":
     try:
