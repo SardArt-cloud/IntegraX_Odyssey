@@ -1,23 +1,21 @@
-# Escaleras fijas
+# Escaleras estáticas
 LADDERS = {
-    4: 14,
-    9: 31,
-    20: 38,
-    28: 54,
-    40: 59,
-    63: 81,
-    71: 91,
+    4: 25,
+    12: 51,
+    28: 46,
+    41: 61,
+    63: 83,
+    74: 88,
 }
 
-# Toboganes fijos
+# Serpiente deslizante
 SLIDES = {
-    17: 7,
-    34: 19,
-    48: 26,
-    62: 43,
-    87: 56,
-    95: 75,
-    98: 79,
+    22: 3,
+    36: 17,
+    56: 37,
+    72: 33,
+    85: 65,
+    98: 40,
 }
 
 def resolve_correct_answer_events(player):

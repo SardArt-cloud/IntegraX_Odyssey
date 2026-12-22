@@ -916,7 +916,7 @@
         "options": [
             "A) R(x) = f(x) + 1",
             "B) R(x) = f(x) - 1",
-        "C) R(x) = f(x)"
+            "C) R(x) = f(x)"
         ],
         "correct_index": 0,
         "hint": "Pista: La distancia vertical entre una altura positiva y = f(x) y la recta inferior y = -1 es f(x) - (-1).",
